@@ -9,7 +9,7 @@ table jobs
 		formatString: 0.0
 		lineageTag: 56e68d52-7bb2-58e2-bf88-5c4b929772c1
 
-	measure 'Offers last 60 days' = CALCULATE([Offers], jobs[published_on] >= TODAY() - 60)
+	measure 'Offers last 60 days' = CALCULATE([Offers], KEEPFILTERS(jobs[published_on] >= TODAY() - 60))
 		formatString: #,0
 		lineageTag: 925c15d4-92c2-55b9-8fcc-329e3393de39
 

@@ -54,7 +54,7 @@ TABLES = {
 }
 MEASURES = {
  "jobs": [("Offers", "COUNTROWS(jobs)", "#,0"), ("Average score", "AVERAGE(jobs[score])", "0.0"),
-          ("Offers last 60 days", "CALCULATE([Offers], jobs[published_on] >= TODAY() - 60)", "#,0")],
+          ("Offers last 60 days", "CALCULATE([Offers], KEEPFILTERS(jobs[published_on] >= TODAY() - 60))", "#,0")],
  "applications": [("Shortlisted", "COUNTROWS(applications)", "#,0"),
                   ("Applied", "SUM(applications[is_applied])", "#,0"),
                   ("Answered", "SUM(applications[is_answered])", "#,0"),
