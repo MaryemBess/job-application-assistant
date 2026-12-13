@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "score_v0",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 820,
+    "height": 380,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "score_bucket"
+                }
+              },
+              "queryRef": "applications.score_bucket",
+              "nativeQueryRef": "score_bucket"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "Response rate"
+                }
+              },
+              "queryRef": "applications.Response rate",
+              "nativeQueryRef": "Response rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "Interview rate"
+                }
+              },
+              "queryRef": "applications.Interview rate",
+              "nativeQueryRef": "Interview rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

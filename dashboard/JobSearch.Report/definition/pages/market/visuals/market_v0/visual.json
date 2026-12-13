@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "market_v0",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 620,
+    "height": 680,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "skills"
+                    }
+                  },
+                  "Property": "skill"
+                }
+              },
+              "queryRef": "skills.skill",
+              "nativeQueryRef": "skill"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "skills"
+                    }
+                  },
+                  "Property": "Skill mentions"
+                }
+              },
+              "queryRef": "skills.Skill mentions",
+              "nativeQueryRef": "Skill mentions"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "skills"
+                    }
+                  },
+                  "Property": "in_my_cv"
+                }
+              },
+              "queryRef": "skills.in_my_cv",
+              "nativeQueryRef": "in_my_cv"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "skills"
+                  }
+                },
+                "Property": "Skill mentions"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,46 @@
+table funnel
+	lineageTag: 0d985161-9e9f-5284-9d8e-46e630e267b5
+
+	measure 'Funnel offers' = SUM(funnel[offer_count])
+		formatString: #,0
+		lineageTag: 8764986a-68e8-593f-8666-98b05e684578
+
+	column step_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 95a8ad47-b3ed-53da-84a1-32248e3cd6bb
+		summarizeBy: none
+		sourceColumn: step_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column step
+		dataType: string
+		lineageTag: 2c1b1858-edf8-57c9-9ef6-46657d1aea12
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: step_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column offer_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f5737fbd-c0db-52c4-941d-0c2bfde170c2
+		summarizeBy: none
+		sourceColumn: offer_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition funnel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "funnel.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"step_order", Int64.Type}, {"step", type text}, {"offer_count", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

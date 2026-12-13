@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "funnel_v6",
+  "position": {
+    "x": 760,
+    "y": 160,
+    "z": 6000,
+    "width": 500,
+    "height": 540,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "applications.status",
+              "nativeQueryRef": "status"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "Shortlisted"
+                }
+              },
+              "queryRef": "applications.Shortlisted",
+              "nativeQueryRef": "Shortlisted"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "score_v2",
+  "position": {
+    "x": 20,
+    "y": 420,
+    "z": 2000,
+    "width": 1240,
+    "height": 280,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "jobs"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "jobs.title",
+              "nativeQueryRef": "title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "jobs"
+                    }
+                  },
+                  "Property": "company"
+                }
+              },
+              "queryRef": "jobs.company",
+              "nativeQueryRef": "company"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "jobs"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "jobs.country",
+              "nativeQueryRef": "country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "score_at_shortlist"
+                }
+              },
+              "queryRef": "applications.score_at_shortlist",
+              "nativeQueryRef": "score_at_shortlist"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "applications.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "applied_on"
+                }
+              },
+              "queryRef": "applications.applied_on",
+              "nativeQueryRef": "applied_on"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

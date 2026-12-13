@@ -1,0 +1,8 @@
+relationship f5ebd15d-e636-5b65-bbc0-220778619236
+	fromColumn: applications.job_id
+	toColumn: jobs.job_id
+
+relationship 87f20bb8-05c3-50fc-839c-5a8a65804a9e
+	fromColumn: skills.job_id
+	toColumn: jobs.job_id
+

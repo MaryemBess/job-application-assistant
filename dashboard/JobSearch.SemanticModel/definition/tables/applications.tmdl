@@ -1,0 +1,125 @@
+table applications
+	lineageTag: cb384310-da92-55c5-9e8a-dcdcb04e5ea3
+
+	measure 'Shortlisted' = COUNTROWS(applications)
+		formatString: #,0
+		lineageTag: 5975c6a2-0a2f-5e7a-8524-b54d412d4b91
+
+	measure 'Applied' = SUM(applications[is_applied])
+		formatString: #,0
+		lineageTag: 8951645c-dd63-5e4e-bf8e-0a8c0c12e20e
+
+	measure 'Answered' = SUM(applications[is_answered])
+		formatString: #,0
+		lineageTag: b2370ae9-ae78-5be2-aa49-7a567ae5f137
+
+	measure 'Interviews' = SUM(applications[is_interview])
+		formatString: #,0
+		lineageTag: 6bff5964-00ae-584d-b244-5c32c5adfab2
+
+	measure 'Response rate' = DIVIDE([Answered], [Applied], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fb9f56a3-2600-5043-b54b-2012c88b21f6
+
+	measure 'Interview rate' = DIVIDE([Interviews], [Applied], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a8157755-316f-53ab-8657-56a54c00be7f
+
+	column job_id
+		dataType: string
+		lineageTag: c3131b68-e674-5da2-90da-35981f6c15f9
+		summarizeBy: none
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: e219f20a-0be8-5077-ac47-e2ed3168bec6
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_at_shortlist
+		dataType: double
+		lineageTag: 7297530d-71a6-5782-a5bd-33ba137c6c88
+		summarizeBy: none
+		sourceColumn: score_at_shortlist
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_bucket
+		dataType: string
+		lineageTag: 8d221268-16b7-553f-b40b-9a92f0e7b196
+		summarizeBy: none
+		sourceColumn: score_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column shortlisted_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 54a5f095-5930-5868-8a03-f7c862a00ed9
+		summarizeBy: none
+		sourceColumn: shortlisted_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column emailed_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7c5c36e0-db16-5630-84f1-f0e207519524
+		summarizeBy: none
+		sourceColumn: emailed_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column applied_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7a85a1a3-155d-5b9c-81b8-4a25451732b0
+		summarizeBy: none
+		sourceColumn: applied_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_applied
+		dataType: int64
+		formatString: 0
+		lineageTag: 64f2a47e-8ee1-52b6-b666-c8779d84eb25
+		summarizeBy: none
+		sourceColumn: is_applied
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_answered
+		dataType: int64
+		formatString: 0
+		lineageTag: d7dc4272-e01f-5e48-afa1-0bf3039c9c2e
+		summarizeBy: none
+		sourceColumn: is_answered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_interview
+		dataType: int64
+		formatString: 0
+		lineageTag: 54bdffa1-2c08-5e1f-a216-f558e23abb49
+		summarizeBy: none
+		sourceColumn: is_interview
+
+		annotation SummarizationSetBy = Automatic
+
+	partition applications = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "applications.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"job_id", type text}, {"status", type text}, {"score_at_shortlist", type number}, {"score_bucket", type text}, {"shortlisted_on", type date}, {"emailed_on", type date}, {"applied_on", type date}, {"is_applied", Int64.Type}, {"is_answered", Int64.Type}, {"is_interview", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

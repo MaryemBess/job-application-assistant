@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "funnel_v1",
+  "position": {
+    "x": 268,
+    "y": 20,
+    "z": 1000,
+    "width": 236,
+    "height": 120,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "applications"
+                    }
+                  },
+                  "Property": "Shortlisted"
+                }
+              },
+              "queryRef": "applications.Shortlisted",
+              "nativeQueryRef": "Shortlisted"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

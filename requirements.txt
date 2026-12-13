@@ -1,0 +1,6 @@
+requests
+python-dotenv
+pypdf
+sentence-transformers
+google-genai
+openpyxl

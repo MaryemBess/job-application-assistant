@@ -1,0 +1,43 @@
+table skills
+	lineageTag: 33c74acc-7224-50f1-8731-3cd64cc6c4c3
+
+	measure 'Skill mentions' = COUNTROWS(skills)
+		formatString: #,0
+		lineageTag: 40ef7a34-1cb8-5670-973e-6632850ed384
+
+	column job_id
+		dataType: string
+		lineageTag: d39b3b46-8f5f-568c-80e6-2b90c2bca4a7
+		summarizeBy: none
+		sourceColumn: job_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column skill
+		dataType: string
+		lineageTag: ff276878-fcc5-5ff1-9dfb-cd7ad5a21327
+		summarizeBy: none
+		sourceColumn: skill
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_my_cv
+		dataType: string
+		lineageTag: 8cfba694-9421-5a6c-93b9-f3663da39783
+		summarizeBy: none
+		sourceColumn: in_my_cv
+
+		annotation SummarizationSetBy = Automatic
+
+	partition skills = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "skills.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"job_id", type text}, {"skill", type text}, {"in_my_cv", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

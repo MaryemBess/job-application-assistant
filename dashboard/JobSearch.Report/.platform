@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "JobSearch"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9e2fd84e-d7c3-564e-8afd-3f8dff2a6374"
+  }
+}
